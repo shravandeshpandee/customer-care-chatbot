@@ -1,0 +1,403 @@
+:root {
+  --paper: #e8dcc0;
+  --paper-shadow: #d9cba8;
+  --ink: #26261f;
+  --ink-muted: #6b6558;
+  --stamp: #b23a2e;
+  --stamp-soft: #b23a2e22;
+  --teal: #3b5b63;
+  --teal-soft: #3b5b6318;
+  --perforation: #c9bea4;
+  --desk: #2b2622;
+  --desk-shadow: #18150f;
+
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--mono);
+  background: var(--desk);
+  background-image:
+    radial-gradient(ellipse at top, #3a342c 0%, var(--desk) 60%);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  min-height: 100%;
+  padding: 32px 16px;
+}
+
+.receipt {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  box-shadow:
+    0 2px 0 var(--paper-shadow),
+    0 24px 48px -12px var(--desk-shadow);
+  clip-path: polygon(
+    0% 0%, 4% 1.5%, 8% 0%, 12% 1.5%, 16% 0%, 20% 1.5%, 24% 0%,
+    28% 1.5%, 32% 0%, 36% 1.5%, 40% 0%, 44% 1.5%, 48% 0%,
+    52% 1.5%, 56% 0%, 60% 1.5%, 64% 0%, 68% 1.5%, 72% 0%,
+    76% 1.5%, 80% 0%, 84% 1.5%, 88% 0%, 92% 1.5%, 96% 0%,
+    100% 1.5%, 100% 100%, 0% 100%
+  );
+}
+
+/* ---------------- Letterhead ---------------- */
+
+.letterhead {
+  padding: 28px 24px 16px;
+  text-align: center;
+  border-bottom: 2px dashed var(--perforation);
+}
+
+.letterhead__title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin: 0;
+}
+
+.letterhead__meta {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  display: flex;
+  justify-content: space-between;
+}
+
+.letterhead__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.letterhead__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4b7b4e;
+  box-shadow: 0 0 0 2px #4b7b4e22;
+}
+
+/* ---------------- Message tape ---------------- */
+
+.tape {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 20px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 60vh;
+}
+
+.tape__empty {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 24px 8px;
+  line-height: 1.6;
+}
+
+.entry {
+  animation: print-in 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry {
+    animation: none;
+  }
+}
+
+@keyframes print-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.line {
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 10px 0;
+}
+
+.line--user {
+  text-align: right;
+}
+
+.line__label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.line--user .line__label {
+  color: var(--teal);
+}
+
+.line__text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.line--user .line__text {
+  color: var(--teal);
+  font-weight: 500;
+}
+
+/* ---------------- Manifest stub (assistant metadata) ---------------- */
+
+.stub {
+  margin: 2px 0 14px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--perforation);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.stub__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stub__tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid var(--ink-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stub__tag--unresolved {
+  border-color: var(--stamp);
+  color: var(--stamp);
+}
+
+.stub__meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stub__ticks {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.stub__tick {
+  width: 4px;
+  height: 10px;
+  background: var(--perforation);
+}
+
+.stub__tick--filled {
+  background: var(--ink-muted);
+}
+
+.stub__sources-toggle {
+  background: none;
+  border: none;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--teal);
+  cursor: pointer;
+  padding: 6px 0 0;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.stub__sources-toggle:focus-visible,
+.composer__button:focus-visible,
+.composer__input:focus-visible {
+  outline: 2px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+.stub__sources {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.source {
+  padding: 6px 8px;
+  background: var(--teal-soft);
+  border-left: 2px solid var(--teal);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.source__badge {
+  display: block;
+  color: var(--teal);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 9.5px;
+  margin-bottom: 2px;
+}
+
+/* Perforation divider between exchanges */
+
+.perforation {
+  position: relative;
+  height: 1px;
+  margin: 6px 0 16px;
+  border-top: 1px dashed var(--perforation);
+}
+
+.perforation::before,
+.perforation::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--desk);
+}
+
+.perforation::before {
+  left: -20px;
+}
+
+.perforation::after {
+  right: -20px;
+}
+
+/* Loading state */
+
+.printing {
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+  padding: 4px 0 10px;
+}
+
+.printing::after {
+  content: '';
+  animation: ellipsis 1.2s steps(4, end) infinite;
+}
+
+@keyframes ellipsis {
+  0% { content: ''; }
+  25% { content: '.'; }
+  50% { content: '..'; }
+  75% { content: '...'; }
+  100% { content: ''; }
+}
+
+.error-banner {
+  font-size: 11px;
+  color: var(--stamp);
+  background: var(--stamp-soft);
+  border: 1px dashed var(--stamp);
+  padding: 8px 10px;
+  margin-bottom: 12px;
+}
+
+/* ---------------- Composer ---------------- */
+
+.composer {
+  border-top: 2px dashed var(--perforation);
+  padding: 14px 20px 20px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.composer__input {
+  flex: 1;
+  resize: none;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--perforation);
+  padding: 6px 2px;
+  line-height: 1.4;
+  max-height: 90px;
+}
+
+.composer__input::placeholder {
+  color: var(--ink-muted);
+}
+
+.composer__button {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  border: none;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.composer__button:hover:not(:disabled) {
+  background: var(--stamp);
+}
+
+.composer__button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Scrollbar (webkit) — thin, on-theme */
+
+.tape::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tape::-webkit-scrollbar-thumb {
+  background: var(--perforation);
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 0;
+  }
+  .receipt {
+    max-width: 100%;
+    min-height: 100vh;
+  }
+  .tape {
+    max-height: none;
+    flex: 1;
+  }
+}

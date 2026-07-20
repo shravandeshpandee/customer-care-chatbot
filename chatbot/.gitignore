@@ -1,0 +1,9 @@
+node_modules/
+venv/
+__pycache__/
+*.pyc
+.env
+*.joblib
+faiss_index.bin
+intent_centroids.npy
+intent_embeddings.npy
