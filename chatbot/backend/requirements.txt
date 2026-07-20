@@ -7,6 +7,12 @@ pydantic>=2.8.0
 faiss-cpu>=1.8.0
 sentence-transformers>=3.0.0
 transformers>=4.45.0
+
+# --extra-index-url tells pip to also check PyTorch's CPU-only wheel
+# index. Without this, pip installs the default CUDA-enabled build,
+# which pulls in ~1-2GB of nvidia-cuda/cudnn/triton packages that are
+# useless on Render (no GPU) and are what caused the OOM crash.
+--extra-index-url https://download.pytorch.org/whl/cpu
 torch>=2.3.0
 
 # ML
